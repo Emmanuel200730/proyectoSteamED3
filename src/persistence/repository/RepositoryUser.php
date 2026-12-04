@@ -5,18 +5,20 @@ class RepositoryUser extends Repository
     {
         $this->table = "user";
     }
-    //convertir un array un objeto
+
+    // Convertir un array de la BD a un objeto User
     protected function toObject($row): User
     {
         $obj = new User();
-        $obj->setId($row["id"]);
-        $obj->setName($row["name"]);
-        $obj->setEmail($row["email"]);
-        $obj->setPhone($row["phone"]);
-        $obj->setPassword($row["password"]);
+        $obj->setId((int)$row["id"]);
+        $obj->setName($row["name"] ?? "");
+        $obj->setEmail($row["email"] ?? "");
+        $obj->setPhone($row["phone"] ?? "");
+        $obj->setPassword($row["password"] ?? "");
         return $obj;
     }
-    //convertir un objeto un array la bd entrega esto trabaja con aray
+
+    // Convertir un objeto User a un array para la BD
     protected function toArray($object): array
     {
         return [
@@ -41,7 +43,10 @@ class RepositoryUser extends Repository
             }
             return $object;
         } catch (Exception $ex) {
-            SimpleLogger::getInstance()->error("Se ha generado un error al obtener la funcion getByEmail", ["error" => $ex->getMessage(), "clase" => get_class($this)]);
+            SimpleLogger::getInstance()->error(
+                "Se ha generado un error al obtener la funcion getByEmail",
+                ["error" => $ex->getMessage(), "clase" => get_class($this)]
+            );
             throw $ex;
         }
     }

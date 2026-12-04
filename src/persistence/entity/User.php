@@ -12,43 +12,40 @@ class User
     {
         $this->id = 0;
         $this->name = "";
+        $this->description = "";
         $this->email = "";
         $this->phone = "";
         $this->password = "";
     }
+
     public function getId(): int
     {
         return $this->id;
     }
+
     public function setId(int $value): void
     {
         $this->id = $value;
     }
+
     public function getName(): string
     {
         return $this->name;
     }
+
     public function setName(string $value): void
     {
         $this->name = $value;
     }
+
     public function getDescription(): string
     {
         return $this->description;
     }
+
     public function setDescription(string $value): void
     {
         $this->description = $value;
-    }
-    //Generar la representacion en forma de cdena de texto de un objeto -- carrera
-    public function toString(): string
-    {
-        return "[{$this->id}] {$this->name}";
-    }
-
-    public function __toString(): string
-    {
-        return $this->toString();
     }
 
     public function getEmail(): string
@@ -79,5 +76,15 @@ class User
     public function setPassword(string $value): void
     {
         $this->password = $value;
+    }
+
+    public function toString(): string
+    {
+        return "[{$this->id}] {$this->name}";
+    }
+
+    public function __toString(): string
+    {
+        return $this->toString();
     }
 }

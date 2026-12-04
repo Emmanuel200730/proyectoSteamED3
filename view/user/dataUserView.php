@@ -1,58 +1,83 @@
-<section id="usuarios" class="py-5 bg-light border-top">
-    <!-- oferta -->
+<?php
+$tipoPassword = $tipoPassword ?? "password";
+?>
+
+<section id="usuarios" class="py-5 text-light" style="background-color: #1b2838;">
     <div class="container">
-        <div class="text-center max-w-700 mx-auto mb-4">
-            <h2 class="h3 fw-bold text-dark mb-2"><?= $titleDlg ?></h2>
-            <p class="text-muted">Proporciona los datos del nuevo usuario</p>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
 
-            <!-- Sección de errores -->
-            <p class="text-error">
-                <?php
-                foreach ($errors as $error) { ?>
-            <h5 style="color: #F54927;"><?= $error ?></h5>
-            <?php
-                } ?>
-            </p>
+                <div class="card text-light border-secondary shadow-sm" style="background-color: #171a21;">
+                    <div class="card-body p-4">
 
-            <form method="post" action="./new">
-                <div class="row justify-content-center mt-3">
-                    <div class="col-md-6">
-                        <input type="hidden" id="id" name="id" class="form-control" placeholder=""
-                            value="<?= $objUser->getId() ?>" required>
-                        <input type="text" id="name" name="name" class="form-control"
-                            placeholder="Proporciona el nombre" value="<?= $objUser->getName() ?>" required>
+                        <div class="text-center mb-4">
+                            <h2 class="h4 fw-bold text-info mb-1"><?= $titleDlg ?></h2>
+                            <p class="text-secondary small mb-0">Proporciona los datos del usuario</p>
+                        </div>
+
+                        <!-- Sección de errores -->
+                        <?php if (!empty($errors)) { ?>
+                            <div class="alert alert-danger py-2">
+                                <?php foreach ($errors as $error) { ?>
+                                    <div class="small"><?= htmlspecialchars($error) ?></div>
+                                <?php } ?>
+                            </div>
+                        <?php } ?>
+
+                        <form method="post" action="./new">
+                            <input type="hidden" id="id" name="id" value="<?= $objUser->getId() ?>">
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label small text-secondary">Nombre</label>
+                                <input type="text" id="name" name="name"
+                                       class="form-control bg-dark text-white border-secondary"
+                                       placeholder="Proporciona el nombre"
+                                       value="<?= htmlspecialchars($objUser->getName()) ?>" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label small text-secondary">Correo electrónico</label>
+                                <input type="email" id="email" name="email"
+                                       class="form-control bg-dark text-white border-secondary"
+                                       placeholder="Proporciona el correo electrónico"
+                                       value="<?= htmlspecialchars($objUser->getEmail()) ?>" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label small text-secondary">Teléfono</label>
+                                <input type="text" id="phone" name="phone"
+                                       class="form-control bg-dark text-white border-secondary"
+                                       placeholder="Proporciona el teléfono"
+                                       value="<?= htmlspecialchars($objUser->getPhone()) ?>" required>
+                            </div>
+
+                            <?php if ($tipoPassword !== "hidden") { ?>
+                                <div class="mb-4">
+                                    <label for="password" class="form-label small text-secondary">Contraseña</label>
+                                    <input type="<?= $tipoPassword ?>" id="password" name="password"
+                                           class="form-control bg-dark text-white border-secondary"
+                                           placeholder="Proporciona la contraseña"
+                                           value="<?= htmlspecialchars($objUser->getPassword()) ?>" required>
+                                </div>
+                            <?php } else { ?>
+                                <input type="hidden" id="password" name="password"
+                                       value="<?= htmlspecialchars($objUser->getPassword()) ?>">
+                            <?php } ?>
+
+                            <div class="d-flex justify-content-center gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                                    Guardar
+                                </button>
+                                <a href="./main" class="btn btn-outline-secondary px-4">
+                                    Cancelar
+                                </a>
+                            </div>
+                        </form>
+
                     </div>
                 </div>
-                <div class="row justify-content-center mt-3">
-                    <div class="col-md-6">
-                        <input type="email" id="email" name="email" class="form-control"
-                            placeholder="Proporciona el correo electrónico" value="<?= $objUser->getEmail() ?>"
-                            required>
-                    </div>
-                </div>
-                <div class="row justify-content-center mt-3">
-                    <div class="col-md-6">
-                        <input type="text" id="phone" name="phone" class="form-control"
-                            placeholder="Proporciona el teléfono" value="<?= $objUser->getPhone() ?>" required>
-                    </div>
-                </div>
-                <div class="row justify-content-center mt-3">
-                    <div class="col-md-6">
-                        <input type="<?= $tipoPassword ?>" id="password" name="password" class="form-control"
-                            placeholder="Proporciona la contraseña" value="<?= $objUser->getPassword() ?>" required>
-                    </div>
-                </div>
-                <div class="row justify-content-center mt-3">
-                    <div class="col-md-2">
-                        <input type="submit" class="btn btn-outline-primary" value="Guardar">
-                    </div>
-                    <div class="col-md-2">
-                        <a href="./main">
-                            <input type="button" class="btn btn-outline-secondary" value="Cancelar">
-                        </a>
-                    </div>
-                </div>
-            </form>
+
+            </div>
         </div>
     </div>
 </section>

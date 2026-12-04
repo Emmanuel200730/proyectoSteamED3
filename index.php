@@ -1,9 +1,11 @@
 <?php
 ob_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once("./src/loader.php");
-//En que ruta se ejecuta el script
+// En qué ruta se ejecuta el script
 $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
-
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -11,7 +13,7 @@ $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Universidad Politécnica del Estado de Morelos - UPEMOR</title>
+    <title>Portal STEAM - UPEMOR</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome Icons -->
@@ -20,23 +22,19 @@ $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
     <link rel="stylesheet" href="<?= $base ?>/resources/style.css">
 </head>
 
-<body>
-    <!-- Imprime la ruta en la etiqueta h1 -->
-
-    <!-- rutas estaticas -->
+<body class="d-flex flex-column min-vh-100 text-light" style="background-color: #1b2838;">
+    <!-- Rutas estáticas -->
     <?php include_once("./view/static/header.php") ?>
-    <?php include_once("./view/static/navigator.php") ?>
+    <?php include_once("./view/static/navegador.php") ?>
 
     <!-- Contenido Principal -->
-    <main id="inicio">
+    <main id="inicio" class="flex-grow-1">
         <?php
-        //delega la lógica al objeto $frontController. El método getRoute($ruta) 
-        //evalúa la URL capturada en $ruta y decide qué vista o controlador 
-        //interno debe ejecutarse e imprimirse en ese espacio.
         $frontController->getRoute();
         ?>
     </main>
-    <!-- rutas estaticas -->
+
+    <!-- Rutas estáticas -->
     <?php include_once("./view/static/footer.php") ?>
 
     <!-- Script Bootstrap 5 Bundle -->
