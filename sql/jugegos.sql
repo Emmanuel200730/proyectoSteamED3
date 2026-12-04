@@ -1,7 +1,7 @@
 ﻿/*M!999999\- enable the sandbox mode */ 
 -- MariaDB dump 10.20-11.8.9-MariaDB, for debian-linux-gnu (x86_64)
 --
--- Host: 127.0.0.1    Database: juegos
+-- Host: 127.0.0.1    Database: jugegos
 -- ------------------------------------------------------
 -- Server version	11.8.9-MariaDB-0+deb13u1 from Debian
 
